@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Novaria Signal — Nouveau signalement</title>
+  <link rel="stylesheet" href="../Css/style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="header">
+      <div class="user-info">
+        <a href="./index.html" class="icon-btn" aria-label="Retour à l'accueil" style="display:grid;place-items:center;text-decoration:none;">←</a>
+        <div>
+          <p class="greeting">Novaria Signal</p>
+          <h1 class="username">Nouveau signalement</h1>
+        </div>
+      </div>
+      <span class="badge badge-new">Citoyen</span>
+    </header>
+
+    <main class="content">
+      <section class="form-card" aria-labelledby="signal-title">
+        <h2 id="signal-title">Décrire l'incident</h2>
+        <p class="hint">Les champs marqués d'un astérisque (*) sont obligatoires.</p>
+
+        <form action="/signalements" method="post" enctype="multipart/form-data" novalidate>
+          <div class="field">
+            <label for="categorie">Catégorie *</label>
+            <select id="categorie" name="categorie" required>
+              <option value="">Choisir une catégorie</option>
+              <option value="voirie">Voirie</option>
+              <option value="eclairage">Éclairage public</option>
+              <option value="dechets">Déchets</option>
+              <option value="mobilier">Mobilier urbain</option>
+              <option value="circulation">Circulation</option>
+            </select>
+            <small class="field-error" id="err-categorie" role="alert"></small>
+          </div>
+
+          <div class="field">
+            <label for="localisation">Localisation *</label>
+            <input
+              id="localisation"
+              name="localisation"
+              type="text"
+              placeholder="Ex. 12 rue des Lilas ou point de repère"
+              required
+            />
+            <small class="field-error" id="err-localisation" role="alert"></small>
+          </div>
+
+          <div class="field">
+            <label for="description">Description *</label>
+            <textarea
+              id="description"
+              name="description"
+              rows="4"
+              placeholder="Précisez la nature de l'incident et sa gêne..."
+              required
+            ></textarea>
+            <small class="field-error" id="err-description" role="alert"></small>
+          </div>
+
+          <div class="field">
+            <label for="photo">Photo (optionnelle — JPG ou PNG, max 5 Mo)</label>
+            <input
+              id="photo"
+              name="photo"
+              type="file"
+              accept="image/jpeg,image/png"
+            />
+            <small class="field-error" id="err-photo" role="alert"></small>
+          </div>
+
+          <div class="actions">
+            <button type="submit" class="btn-submit">Envoyer le signalement</button>
+          </div>
+        </form>
+
+        <div id="form-feedback" class="status-box" role="status" aria-live="polite" hidden></div>
+      </section>
+    </main>
+
+    <nav class="bottom-nav" aria-label="Navigation principale">
+      <a href="./index.html" class="nav-item">
+        <span aria-hidden="true">🏠</span>
+        <span>Accueil</span>
+      </a>
+      <a href="./signalement.html" class="nav-item active" aria-current="page">
+        <span aria-hidden="true">➕</span>
+        <span>Signaler</span>
+      </a>
+      <a href="./index.html#reports-title" class="nav-item">
+        <span aria-hidden="true">📄</span>
+        <span>Signalements</span>
+      </a>
+      <a href="./index.html" class="nav-item">
+        <span aria-hidden="true">👤</span>
+        <span>Profil</span>
+      </a>
+    </nav>
+  </div>
+</body>
+</html>
