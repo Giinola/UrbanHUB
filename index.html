@@ -3,137 +3,48 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Novaria Signal — Citoyen</title>
-  <link rel="stylesheet" href="../Css/style.css" />
+  <title>Novaria Signal</title>
 </head>
 <body>
-  <div class="app-shell">
-    <header class="header">
-      <div class="user-info">
-        <div class="avatar" aria-hidden="true">SW</div>
-        <div>
-          <p class="greeting">Bonjour,</p>
-          <h1 class="username">Bouboule</h1>
-        </div>
+  <h1>Novaria Signal</h1>
+
+  <main>
+    <h2>Déclarer un incident</h2>
+
+    <form id="formulaire-signalement" novalidate>
+
+      <div>
+        <label for="cat">Catégorie *</label>
+        <select id="cat" name="categorie" required>
+          <option value="">Choisir...</option>
+          <option value="voirie">Voirie</option>
+          <option value="eclairage">Éclairage public</option>
+          <option value="dechets">Déchets</option>
+          <option value="mobilier">Mobilier urbain</option>
+        </select>
       </div>
-      <button type="button" class="icon-btn" aria-label="Notifications">
-        <span aria-hidden="true">🔔</span>
-      </button>
-    </header>
 
-    <main class="content">
-      <section class="hero-card" aria-labelledby="hero-title">
-        <div class="hero-text">
-          <h2 id="hero-title">Signaler un incident</h2>
-          <p>Signalez un problème de voirie, d'éclairage ou de déchets en quelques secondes.</p>
-          <a href="#formulaire" class="hero-cta">Nouveau signalement →</a>
-        </div>
-        <div class="hero-visual" aria-hidden="true">🚧</div>
-      </section>
+      <div>
+        <label for="loc">Localisation *</label>
+        <input id="loc" name="localisation" type="text" placeholder="Rue ou repère" required />
+      </div>
 
-      <section aria-labelledby="quick-title">
-        <div class="section-head">
-          <h2 id="quick-title">Accès Rapide</h2>
-        </div>
-        <div class="quick-grid">
-          <a href="#formulaire" class="quick-item">
-            <span class="quick-icon q-blue" aria-hidden="true">🛣️</span>
-            <span>Voirie</span>
-          </a>
-          <a href="#formulaire" class="quick-item">
-            <span class="quick-icon q-sky" aria-hidden="true">💡</span>
-            <span>Éclairage</span>
-          </a>
-          <a href="#formulaire" class="quick-item">
-            <span class="quick-icon q-indigo" aria-hidden="true">🗑️</span>
-            <span>Déchets</span>
-          </a>
-          <a href="#formulaire" class="quick-item">
-            <span class="quick-icon q-amber" aria-hidden="true">🪑</span>
-            <span>Mobilier</span>
-          </a>
-        </div>
-      </section>
+      <div>
+        <label for="desc">Description *</label>
+        <textarea id="desc" name="description" rows="3" placeholder="Décrivez l'incident..." required></textarea>
+      </div>
 
-      <section aria-labelledby="reports-title">
-        <div class="section-head">
-          <h2 id="reports-title">Mes Signalements</h2>
-          <a href="#tous" class="link-muted">Tout voir</a>
-        </div>
+      <div>
+        <label for="photo">Photo (optionnelle)</label>
+        <input id="photo" name="photo" type="file" accept="image/*" />
+      </div>
 
-        <div class="report-list">
-          <article class="report-card">
-            <div class="report-main">
-              <h3>Nid-de-poule signalé</h3>
-              <span class="badge badge-progress">En cours de traitement</span>
-              <p class="report-meta">Avenue Centrale • Voirie</p>
-            </div>
-            <div class="report-thumb" aria-hidden="true">📍</div>
-          </article>
+      <button type="submit">Envoyer le signalement</button>
 
-          <article class="report-card">
-            <div class="report-main">
-              <h3>Lampadaire en panne</h3>
-              <span class="badge badge-new">Nouveau</span>
-              <p class="report-meta">Place du Marché • Éclairage</p>
-            </div>
-            <div class="report-thumb" aria-hidden="true">💡</div>
-          </article>
-        </div>
-      </section>
+      <p id="message" role="status"></p>
+    </form>
+  </main>
 
-      <section id="formulaire" class="form-card" aria-labelledby="form-title">
-        <h2 id="form-title">Déclarer un incident</h2>
-        <form action="/signalements" method="post" enctype="multipart/form-data">
-          <div class="field">
-            <label for="cat">Catégorie *</label>
-            <select id="cat" name="categorie" required>
-              <option value="">Choisir...</option>
-              <option value="voirie">Voirie</option>
-              <option value="eclairage">Éclairage public</option>
-              <option value="dechets">Déchets</option>
-              <option value="mobilier">Mobilier urbain</option>
-            </select>
-          </div>
-
-          <div class="field">
-            <label for="loc">Localisation *</label>
-            <input id="loc" name="localisation" type="text" placeholder="Rue ou repère" required />
-          </div>
-
-          <div class="field">
-            <label for="desc">Description *</label>
-            <textarea id="desc" name="description" rows="3" placeholder="Décrivez l'incident..." required></textarea>
-          </div>
-
-          <div class="field">
-            <label for="photo">Photo (optionnelle)</label>
-            <input id="photo" name="photo" type="file" accept="image/jpeg,image/png" />
-          </div>
-
-          <button type="submit" class="btn-submit">Envoyer le signalement</button>
-        </form>
-      </section>
-    </main>
-
-    <nav class="bottom-nav" aria-label="Navigation principale">
-      <a href="#" class="nav-item active" aria-current="page">
-        <span aria-hidden="true">🏠</span>
-        <span>Accueil</span>
-      </a>
-      <a href="signalement.html" class="nav-item">
-        <span aria-hidden="true">📄</span>
-        <span>Signalements</span>
-      </a>
-      <a href="#formulaire" class="nav-item">
-        <span aria-hidden="true">🗺️</span>
-        <span>Carte</span>
-      </a>
-      <a href="#" class="nav-item">
-        <span aria-hidden="true">👤</span>
-        <span>Profil</span>
-      </a>
-    </nav>
-  </div>
+  <script src="script.js"></script>
 </body>
 </html>
