@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Novaria Signal – Signaler un incident</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Barlow:wght@400;600&display=swap" rel="stylesheet" />
+  <style>
+  /* ===== Les couleurs et polices sont écrites UNE fois ici, puis réutilisées avec var(...) ===== */
+  :root {
+    --encre: #14171a;
+    --papier: #eceeec;
+    --blanc: #ffffff;
+    --orange: #ff5b14;
+    --gris: #565c63;
+    --titre: 'Barlow Condensed', 'Arial Narrow', Arial, sans-serif;
+    --texte: 'Barlow', Arial, sans-serif;
+  }
+
+  /* ===== Base ===== */
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+
+  body {
+    margin: 0;
+    font-family: var(--texte);
+    font-size: 17px;
+    line-height: 1.45;
+    background-color: var(--papier);
+    color: var(--encre);
+    padding-bottom: 72px; /* place pour la barre du bas */
+  }
+
+  main {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 24px 16px;
+  }
+
+  h1, h2, h3 {
+    font-family: var(--titre);
+    text-transform: uppercase;
+    line-height: 0.95;
+    margin: 0;
+  }
+  h1 { font-size: clamp(44px, 12vw, 76px); font-weight: 800; }
+  h1.geant { font-size: clamp(64px, 22vw, 150px); }
+  h2 { font-size: 30px; font-weight: 800; margin-bottom: 12px; }
+  h3 { font-size: 24px; font-weight: 700; }
+
+  p { margin: 0 0 8px 0; }
+  .intro { font-size: 19px; margin-top: 16px; max-width: 34em; }
+  .petit { color: var(--gris); font-size: 15px; }
+
+  a { color: var(--encre); }
+  a:focus-visible, button:focus-visible, input:focus-visible,
+  select:focus-visible, textarea:focus-visible {
+    outline: 4px solid var(--orange);
+    outline-offset: 2px;
+  }
+
+  section { margin-bottom: 40px; }
+
+  /* ===== En-tête : une simple bande noire ===== */
+  .entete {
+    background-color: var(--encre);
+    color: var(--blanc);
+    padding: 10px 16px;
+  }
+  .entete-contenu {
+    max-width: 1000px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 12px;
+  }
+  .marque {
+    font-family: var(--titre);
+    font-weight: 800;
+    font-size: 20px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--blanc);
+    text-decoration: none;
+  }
+  .entete-contenu span { font-size: 14px; color: #c9cdd1; }
+
+  /* ===== Mise en page : une colonne sur mobile, deux zones sur grand écran ===== */
+  @media (min-width: 900px) {
+    .deux-zones {
+      display: grid;
+      grid-template-columns: 5fr 7fr;
+      gap: 56px;
+      align-items: start;
+    }
+    .collant { position: sticky; top: 16px; }
+  }
+
+  /* ===== Boutons ===== */
+  .grand-bouton {
+    display: block;
+    background-color: var(--orange);
+    color: var(--encre);
+    border: 3px solid var(--encre);
+    padding: 18px 16px;
+    margin-top: 24px;
+    font-family: var(--titre);
+    font-weight: 800;
+    font-size: 32px;
+    text-transform: uppercase;
+    text-decoration: none;
+  }
+  .bouton {
+    padding: 12px 16px;
+    font: inherit;
+    font-weight: 600;
+    background-color: var(--blanc);
+    color: var(--encre);
+    border: 2px solid var(--encre);
+    border-radius: 0;
+    cursor: pointer;
+  }
+  .bouton:disabled { opacity: 0.4; cursor: not-allowed; }
+  .bouton-large { width: 100%; }
+  .bouton-principal {
+    width: 100%;
+    margin-top: 8px;
+    padding: 16px;
+    font-family: var(--titre);
+    font-weight: 800;
+    font-size: 26px;
+    text-transform: uppercase;
+    background-color: var(--orange);
+    color: var(--encre);
+    border: 3px solid var(--encre);
+    border-radius: 0;
+    cursor: pointer;
+  }
+
+  /* ===== Accueil : tableau des types d'incident ===== */
+  .tableau {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    border-top: 4px solid var(--encre);
+  }
+  .tableau a {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--encre);
+    font-size: 21px;
+    font-weight: 600;
+    text-decoration: none;
+  }
+  .code {
+    width: 42px;
+    height: 42px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--encre);
+    color: var(--blanc);
+    font-family: var(--titre);
+    font-size: 28px;
+    font-weight: 800;
+  }
+  .tableau a:hover .code { background-color: var(--orange); color: var(--encre); }
+
+  /* ===== Titre + lien sur la même ligne ===== */
+  .titre-ligne {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 12px;
+  }
+  .titre-ligne h2 { margin-bottom: 0; }
+
+  /* ===== Liste de signalements (lignes, pas de cartes) ===== */
+  .liste { border-top: 4px solid var(--encre); }
+  .ligne {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--encre);
+  }
+  .ligne .ref { font-weight: 600; font-size: 14px; letter-spacing: 0.05em; margin-bottom: 2px; }
+  .ligne .type { color: var(--gris); margin: 2px 0 0 0; }
+
+  /* ===== Statuts : texte + forme, jamais la couleur seule ===== */
+  .statut {
+    display: inline-block;
+    font-weight: 600;
+    font-size: 14px;
+    padding: 4px 8px;
+    border: 2px solid var(--encre);
+    white-space: nowrap;
+  }
+  .recu    { background-color: var(--blanc); }
+  .encours { background-color: var(--orange); }
+  .resolu  { background-color: var(--encre); color: var(--blanc); }
+
+  /* ===== Accueil : parcours d'un signalement ===== */
+  .parcours { list-style: none; margin: 0; padding: 0; border-top: 4px solid var(--encre); }
+  .parcours li {
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--encre);
+  }
+  .parcours .statut { min-width: 96px; text-align: center; }
+  .parcours p { margin: 0; }
+
+  /* ===== Page liste : barre de filtres ===== */
+  .filtres {
+    background-color: var(--encre);
+    color: var(--blanc);
+    padding: 16px;
+    margin-top: 24px;
+  }
+  .filtres label { color: var(--blanc); }
+  .filtres label:first-child { margin-top: 0; }
+  .compteur { font-weight: 600; margin: 0 0 12px 0; }
+
+  /* ===== Formulaires ===== */
+  label {
+    display: block;
+    font-weight: 600;
+    margin: 16px 0 4px 0;
+  }
+  .aide { color: var(--gris); font-size: 15px; margin: 0 0 6px 0; }
+  input, select, textarea {
+    width: 100%;
+    padding: 12px;
+    font: inherit;
+    background-color: var(--blanc);
+    color: var(--encre);
+    border: 2px solid var(--encre);
+    border-radius: 0;
+  }
+  textarea { resize: vertical; }
+  .deux-colonnes { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+
+  /* ===== Page formulaire : la « fiche d'incident » ===== */
+  .retour { display: inline-block; margin-bottom: 16px; font-weight: 600; }
+  .fiche {
+    background-color: var(--blanc);
+    border: 3px solid var(--encre);
+    padding: 16px;
+    margin-top: 24px;
+  }
+  .fiche fieldset { border: 0; padding: 0; margin: 0 0 28px 0; }
+  .fiche legend {
+    float: left;
+    width: 100%;
+    background-color: var(--encre);
+    color: var(--blanc);
+    font-family: var(--titre);
+    font-weight: 700;
+    font-size: 20px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 4px 10px;
+    margin-bottom: 4px;
+  }
+  .fiche legend + * { clear: both; }
+  .compteur-caracteres { color: var(--gris); font-size: 15px; margin-top: 4px; }
+  #message {
+    margin: 16px 0 0 0;
+    padding: 12px;
+    font-weight: 600;
+    border: 2px solid var(--encre);
+    background-color: var(--papier);
+  }
+  #message:empty { display: none; }
+
+  /* ===== Messages d'état (chargement / vide / erreur) ===== */
+  .message-etat {
+    border: 2px solid var(--encre);
+    background-color: var(--blanc);
+    padding: 16px;
+    margin-bottom: 16px;
+  }
+  .message-etat.erreur { background-color: var(--orange); }
+  .message-etat .bouton { margin-top: 8px; }
+
+  /* ===== Pagination ===== */
+  .pagination {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 16px;
+  }
+
+  /* ===== Barre du bas ===== */
+  .barre-bas {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    display: flex;
+    background-color: var(--encre);
+  }
+  .barre-bas a {
+    flex: 1;
+    text-align: center;
+    padding: 16px 4px 14px 4px;
+    color: var(--blanc);
+    font-weight: 600;
+    font-size: 15px;
+    text-decoration: none;
+    border-top: 5px solid transparent;
+  }
+  .barre-bas a[aria-current="page"] {
+    color: var(--orange);
+    border-top-color: var(--orange);
+  }
+</style>
+</head>
+<body>
+  <header class="entete">
+    <div class="entete-contenu">
+      <a class="marque" href="index.html">Novaria Signal</a>
+      <span>Ville de Novaria</span>
+    </div>
+  </header>
+
+  <main class="deux-zones">
+
+    <div class="collant">
+      <a class="retour" href="signalements.html">Retour aux signalements</a>
+      <h1>Signaler un incident</h1>
+      <p class="intro">Dites ce que vous voyez et où. Tous les champs sont obligatoires, sauf la photo.</p>
+    </div>
+
+    <form id="formulaire-signalement" class="fiche" novalidate>
+
+      <fieldset>
+        <legend>Le problème</legend>
+
+        <label for="titre">Titre *</label>
+        <input id="titre" name="titre" type="text" placeholder="Ex : Lampadaire en panne" maxlength="100" required />
+
+        <label for="cat">Type d'incident *</label>
+        <select id="cat" name="categorie" required>
+          <option value="">Choisir...</option>
+          <option value="voirie">Voirie</option>
+          <option value="eclairage">Éclairage public</option>
+          <option value="dechets">Déchets</option>
+          <option value="mobilier">Mobilier urbain</option>
+          <option value="circulation">Circulation</option>
+        </select>
+
+        <label for="desc">Description *</label>
+        <p class="aide">Que voyez-vous ? Depuis quand ? Y a-t-il un danger ?</p>
+        <textarea id="desc" name="description" rows="4" placeholder="Décrivez l'incident..." maxlength="1000" required></textarea>
+        <p class="compteur-caracteres" id="compteur-desc">0 / 1000 caractères</p>
+      </fieldset>
+
+      <fieldset>
+        <legend>L'endroit</legend>
+
+        <button type="button" id="bouton-position" class="bouton bouton-large">Utiliser ma position</button>
+
+        <label for="loc">Adresse ou repère *</label>
+        <p class="aide">Exemple : 12 rue des Tilleuls, devant la boulangerie.</p>
+        <input id="loc" name="localisation" type="text" placeholder="Rue ou repère" maxlength="200" required />
+      </fieldset>
+
+      <fieldset>
+        <legend>Une photo</legend>
+
+        <label for="photo">Photo (facultative)</label>
+        <p class="aide">Images (JPEG, PNG, WebP…), 5 Mo maximum.</p>
+        <input id="photo" name="photo" type="file" accept="image/*" capture="environment" />
+      </fieldset>
+
+      <button type="submit" class="bouton-principal">Envoyer le signalement</button>
+
+      <p id="message" role="status"></p>
+    </form>
+
+  </main>
+
+  <nav class="barre-bas" aria-label="Navigation principale">
+    <a href="index.html">Accueil</a>
+    <a href="signalements.html">Signalements</a>
+    <a href="signaler.html" aria-current="page">Signaler</a>
+  </nav>
+
+  <script>
+    const formulaire = document.getElementById('formulaire-signalement');
+    const categorie = document.getElementById('cat');
+    const localisation = document.getElementById('loc');
+    const description = document.getElementById('desc');
+    const photo = document.getElementById('photo');
+    const message = document.getElementById('message');
+    const titre = document.getElementById('titre');
+
+    formulaire.addEventListener("submit", function(event) {
+      event.preventDefault();
+
+      if (titre.value.trim().length < 5) {
+        message.textContent = "Le titre doit contenir au moins 5 caractères.";
+        titre.focus();
+        return;
+      }
+
+      if (categorie.value === "") {
+        message.textContent = "Veuillez sélectionner une catégorie.";
+        categorie.focus();
+        return;
+      }
+
+      if (localisation.value === "") {
+        message.textContent = "Veuillez entrer une localisation.";
+        localisation.focus();
+        return;
+      }
+
+      if (description.value.trim().length < 20) {
+        message.textContent = "La description doit contenir au moins 20 caractères.";
+        description.focus();
+        return;
+      }
+
+      const fichier = photo.files[0];
+
+      if (fichier) {
+        if (!fichier.type.startsWith("image/")) {
+          message.textContent = "Veuillez sélectionner une image valide.";
+          photo.focus();
+          return;
+        }
+        if (fichier.size > 5 * 1024 * 1024) {
+          message.textContent = "Image trop volumineuse. Veuillez sélectionner une image de moins de 5 Mo.";
+          photo.focus();
+          return;
+        }
+      }
+
+      const phrase = "Signalement reçu à " + localisation.value + ": " + categorie.value + ".";
+
+      message.textContent = phrase;
+    });
+  </script>
+
+</body>
+</html>
